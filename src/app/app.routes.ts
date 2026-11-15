@@ -79,6 +79,16 @@ export const routes: Routes = [
       },
 
       {
+        path: 'auditoria',
+        title: 'Auditoría',
+        canActivate: [permisoGuard],
+        data: { permiso: 'USUARIOS_ADMINISTRAR' },
+        loadComponent: () =>
+          import('./features/auditoria/pages/auditoria-list/auditoria-list')
+            .then(m => m.AuditoriaList),
+      },
+
+      {
         path: 'acceso-denegado',
         title: 'Acceso denegado',
         loadComponent: () =>

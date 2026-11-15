@@ -1,0 +1,63 @@
+<section class="page">
+  <header class="page-header">
+    <h2>Auditoría</h2>
+  </header>
+
+  <form [formGroup]="filtros" (ngSubmit)="buscar()" class="card filtros-auditoria">
+    <label>Usuario
+      <input class="input" formControlName="usuario" placeholder="Todos" data-testid="filtro-usuario" />
+    </label>
+    <label>Acción
+      <input class="input" formControlName="accion" placeholder="Todas" data-testid="filtro-accion" />
+    </label>
+    <label>Desde
+      <input class="input" type="date" formControlName="desde" data-testid="filtro-desde" />
+    </label>
+    <label>Hasta
+      <input class="input" type="date" formControlName="hasta" data-testid="filtro-hasta" />
+    </label>
+    <div class="botones">
+      <button type="button" class="btn" (click)="limpiar()">Limpiar</button>
+      <button type="submit" class="btn btn-primary">Buscar</button>
+    </div>
+  </form>
+
+  @if (error()) { <div role="alert" class="alerta">{{ error() }}</div> }
+  @if (cargando()) {
+    <p role="status">Cargando auditoría...</p>
+  } @else {
+    <div class="tabla-contenedor">
+      <table class="tabla" data-testid="tabla-auditoria">
+        <thead><tr>
+          <th>Fecha</th><th>Usuario</th><th>Acción</th>
+          <th>Entidad</th><th>ID</th><th>Detalle</th><th>Request ID</th>
+        </tr></thead>
+        <tbody>
+          @for (evento of resultado()?.contenido ?? []; track evento.id) {
+            <tr>
+              <td>{{ evento.fecha | date:'dd/MM/yyyy HH:mm:ss' }}</td>
+              <td>{{ evento.usuario }}</td>
+              <td>{{ evento.accion }}</td>
+              <td>{{ evento.entidad }}</td>
+              <td>{{ evento.entidadId ?? '—' }}</td>
+              <td>{{ evento.detalle ?? '—' }}</td>
+              <td class="request-id">{{ evento.requestId ?? '—' }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="7" class="vacio">No se encontraron eventos.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (resultado(); as r) {
+      <app-paginador
+        [pagina]="r.pagina"
+        [tamanio]="r.tamanio"
+        [totalPaginas]="r.totalPaginas"
+        [totalElementos]="r.totalElementos"
+        [tamanios]="[10, 20, 50, 100]"
+        (cambioPagina)="irA($event)"
+        (cambioTamanio)="cambiarTamanio($event)" />
+    }
+  }
+</section>
