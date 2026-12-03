@@ -27,4 +27,10 @@ export const MENU: MenuItem[] = [
     icono: '🧾',
     permiso: 'VENTAS_LEER'
   },
+  {
+    etiqueta: 'Auditoría',
+    ruta: '/auditoria',
+    icono: '📋',
+    permiso: 'USUARIOS_ADMINISTRAR'
+  },
 ];

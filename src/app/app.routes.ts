@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { MainLayout } from './layout/main-layout/main-layout';
 import { authGuard, invitadoGuard } from './core/guards/auth-guard';
 import { permisoGuard } from './core/guards/permiso-guard';
 
@@ -15,7 +14,9 @@ export const routes: Routes = [
 
   {
     path: '',
-    component: MainLayout,
+    loadComponent: () =>
+      import('./layout/main-layout/main-layout')
+        .then(m => m.MainLayout),
     canActivate: [authGuard],
     canActivateChild: [authGuard],
 
@@ -75,6 +76,16 @@ export const routes: Routes = [
         loadChildren: () =>
           import('./features/ventas/ventas.routes')
             .then(m => m.VENTAS_ROUTES),
+      },
+
+      {
+        path: 'auditoria',
+        title: 'Auditoría',
+        canActivate: [permisoGuard],
+        data: { permiso: 'USUARIOS_ADMINISTRAR' },
+        loadComponent: () =>
+          import('./features/auditoria/pages/auditoria-list/auditoria-list')
+            .then(m => m.AuditoriaList),
       },
 
       {
